@@ -3,7 +3,8 @@
  * Uses vanilla JavaScript with standard Fetch API to interop with Gemini API.
  */
 
-const API_STORAGE_KEY = 'risksense_gemini_api_key';
+// HARDCODE API KEY Ở ĐÂY (Thay thế chuỗi rỗng bằng API Key thật của bạn)
+const GEMINI_API_KEY = "PASTE_API_KEY_CUA_BAN_VAO_DAY_NHE";
 
 // Elements
 const formSection = document.getElementById('form-section');
@@ -16,10 +17,6 @@ const spinner = submitBtn.querySelector('.spinner');
 const errorMsg = document.getElementById('error-message');
 const fillDemoBtn = document.getElementById('fill-demo-btn');
 
-// API Key Elements
-const apiKeyInput = document.getElementById('api-key');
-const saveKeyBtn = document.getElementById('save-key-btn');
-
 // Result Elements
 const scoreValue = document.getElementById('score-value');
 const scorePath = document.getElementById('score-path');
@@ -29,24 +26,6 @@ const analysisText = document.getElementById('analysis-text');
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    // Load API Key from storage if exists
-    const savedKey = localStorage.getItem(API_STORAGE_KEY);
-    if (savedKey) {
-        apiKeyInput.value = savedKey;
-    }
-
-    // Save key listener
-    saveKeyBtn.addEventListener('click', () => {
-        const key = apiKeyInput.value.trim();
-        if (key) {
-            localStorage.setItem(API_STORAGE_KEY, key);
-            alert('API Key đã được lưu tạm ở trình duyệt (Local Storage).');
-        } else {
-            localStorage.removeItem(API_STORAGE_KEY);
-            alert('API Key đã được xóa.');
-        }
-    });
-
     // Demo Data filler
     fillDemoBtn.addEventListener('click', () => {
         document.getElementById('company-name').value = "Công ty CP Tập đoàn BĐS Tương Lai";
@@ -75,10 +54,9 @@ async function handleFormSubmit(e) {
     errorMsg.classList.add('hidden');
     
     // Get Data
-    const apiKey = apiKeyInput.value.trim() || localStorage.getItem(API_STORAGE_KEY);
-    if (!apiKey) {
-        showError("Vui lòng nhập Google Gemini API Key bên trên.");
-        apiKeyInput.focus();
+    const apiKey = GEMINI_API_KEY;
+    if (!apiKey || apiKey === "PASTE_API_KEY_CUA_BAN_VAO_DAY_NHE") {
+        showError("Bạn chưa cấu hình API Key trong file app.js. Vui lòng mở code lên và dán key vào biến GEMINI_API_KEY ở dòng số 7.");
         return;
     }
 
