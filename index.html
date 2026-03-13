@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Risk Assessment - Đánh giá rủi ro khách hàng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="app-container">
+        <header class="glass-panel">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="stroke-gradient" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4facfe" />
+                            <stop offset="100%" stop-color="#00f2fe" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span class="text-gradient">RiskSense AI</span>
+            </div>
+            <div class="api-key-container">
+                <input type="password" id="api-key" placeholder="Nhập Google Gemini API Key..." />
+                <button id="save-key-btn" title="Lưu API Key (Local Storage)">Lưu Key</button>
+            </div>
+        </header>
+
+        <main>
+            <section id="form-section" class="glass-panel active slide-in">
+                <h2>Đánh giá Doanh nghiệp / Khách hàng</h2>
+                <p class="subtitle">Nhập thông tin chi tiết để AI phân tích mức độ tín nhiệm và rủi ro tiềm ẩn.</p>
+                <form id="assessment-form">
+                    <div class="form-group border-gradient">
+                        <label for="company-name">Tên Công ty / Khách hàng</label>
+                        <input type="text" id="company-name" required placeholder="Ví dụ: Công ty Cổ phần Xây dựng ABC">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group border-gradient">
+                            <label for="industry">Ngành nghề kinh doanh</label>
+                            <input type="text" id="industry" required placeholder="Ví dụ: Bất động sản, Bán lẻ...">
+                        </div>
+                        <div class="form-group border-gradient">
+                            <label for="revenue">Quy mô Doanh thu (Ước tính)</label>
+                            <select id="revenue" required>
+                                <option value="" disabled selected>Chọn mức doanh thu</option>
+                                <option value="Dưới 1 tỷ VNĐ">Dưới 1 tỷ VNĐ</option>
+                                <option value="Từ 1 tỷ - 10 tỷ VNĐ">Từ 1 tỷ - 10 tỷ VNĐ</option>
+                                <option value="Từ 10 tỷ - 50 tỷ VNĐ">Từ 10 tỷ - 50 tỷ VNĐ</option>
+                                <option value="Trên 50 tỷ VNĐ">Trên 50 tỷ VNĐ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group border-gradient">
+                        <label for="description">Mô tả tình hình tài chính & kinh doanh</label>
+                        <textarea id="description" rows="4" required placeholder="Chi tiết về lịch sử tín dụng, đối tác, nợ xấu (nếu có), hoặc mô hình kinh doanh..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="fill-demo-btn" class="ghost-btn">Điền mẫu dữ liệu</button>
+                        <button type="submit" id="submit-btn" class="glow-on-hover">
+                            <span class="btn-text">Phân tích rủi ro bằng AI</span>
+                            <div class="spinner hidden"></div>
+                        </button>
+                    </div>
+                    <div id="error-message" class="error-text hidden"></div>
+                </form>
+            </section>
+
+            <section id="result-section" class="glass-panel hidden">
+                <div class="result-header">
+                    <h2><span class="text-gradient">Kết quả Phân tích Rủi ro</span></h2>
+                    <button id="reset-btn" class="icon-btn" title="Đánh giá mới">
+                        <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Đánh giá lại</span>
+                    </button>
+                </div>
+
+                <div class="score-card">
+                    <div class="score-circle" id="score-circle">
+                        <svg viewBox="0 0 100 100" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 49.15 49.15 0 0 1 0 98.3 a 49.15 49.15 0 0 1 0 -98.3" />
+                            <path class="circle-path" id="score-path" stroke-dasharray="0, 100" d="M18 2.0845 a 49.15 49.15 0 0 1 0 98.3 a 49.15 49.15 0 0 1 0 -98.3" />
+                        </svg>
+                        <div class="score-center">
+                            <span id="score-value">--</span>
+                            <span class="score-label">/100</span>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <h3>Mức độ rủi ro: <span id="risk-level-badge" class="badge">---</span></h3>
+                        <p id="risk-summary">Đang phân tích...</p>
+                    </div>
+                </div>
+
+                <div class="analysis-content">
+                    <h3>Chi tiết Phân tích từ AI</h3>
+                    <div id="analysis-text" class="markdown-body"></div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="glass-panel footer-panel">
+            <p>&copy; 2026 Bài tập Cuối kỳ Thực hành - Ứng dụng Web trong Kinh tế số</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
